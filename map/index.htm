@@ -12,10 +12,13 @@
       height: 100%;
     }
     #map {
-      display: flex;
-      height: 100%;
-      width: 100%;
-    }
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* centrage vertical */
+  align-items: center;      /* centrage horizontal */
+  height: 100%;
+  width: 100%;
+}
     .loader,
 .loader:after {
   border-radius: 50%;
@@ -58,9 +61,9 @@
   }
 }
 h1 {
- font-size: clamp(20px, 5vw, 40px);
- text-align: center;
- marin-left:50%;
+  font-size: clamp(20px, 5vw, 40px);
+  text-align: center;
+  margin: 0;                /* on retire le margin-left: 50% */
 }
 
   </style>
@@ -70,7 +73,6 @@ h1 {
   <div id="map" >
     <h1 >Loading...</h1>
   </div>
-
   <!-- Inclure le JavaScript de Leaflet -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -88,11 +90,6 @@ h1 {
             const marker = L.marker([lat, long]).addTo(map).bindPopup(cityName.includes('photo') ? `<a href="${cityName}" target="_blank">Watch photos of ${cityName.substr(cityName.lastIndexOf('=') + 1)}</a>` : cityName) // Ajouter une popup au marqueur.openPopup();
           }
     // Initialiser la carte
-
-    
-
-    
-
     // Ajouter une couche de tuiles OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributeurs'
