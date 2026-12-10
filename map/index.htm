@@ -75,17 +75,15 @@ h1 {
   </div>
   <!-- Inclure le JavaScript de Leaflet -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       try {
         const map = L.map('map').setView([30, 2.3522],3); // Centrer sur Paris
-        const ipfsHttpEndpoint = 'https://arturo.infura-ipfs.io/ipfs/'
-        const json = await (await fetch('https://script.google.com/macros/s/AKfycbx2ceSND0kL7_o3OSjlxCxbMxbFAj7e3j_fXnPwYJwiTZ9TewoOtgKPszthVsq6uHJs/exec') ).json()
-          console.table(json)
+        //const json = await (await fetch('https://script.google.com/macros/s/AKfycbx2ceSND0kL7_o3OSjlxCxbMxbFAj7e3j_fXnPwYJwiTZ9TewoOtgKPszthVsq6uHJs/exec') ).json()
+          console.table(data)
 
-          for (const [lat, long, cityName, ipfsHash] of json) {
-            console.log('lat : ', lat)
-
+          for (const [lat, long, cityName, ipfsHash] of data) {
             // Ajouter un marqueur (optionnel)
             const marker = L.marker([lat, long]).addTo(map).bindPopup(cityName.includes('photo') ? `<a href="${cityName}" target="_blank">Watch photos of ${cityName.substr(cityName.lastIndexOf('=') + 1)}</a>` : cityName) // Ajouter une popup au marqueur.openPopup();
           }
